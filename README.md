@@ -1,38 +1,39 @@
-# KanMind Frontend Project
+# KanMind Frontend (portfolio deployment)
 
-![KanMind Logo](assets/icons/logo_icon.svg)
+> Developed as part of the Developer Akademie GmbH advanced training program.
 
-Dieses Projekt ist ein einfaches Frontend, das mit **Vanilla JavaScript** (reines JavaScript ohne Frameworks) erstellt wurde. Es wurde speziell entwickelt, um Schülern der **Developer Akademie** mit Backend-Erfahrung den Einstieg in kleinere Frontend-Anpassungen zu erleichtern.
+Vanilla JavaScript frontend for **KanMind**, a Kanban board app. The frontend was provided by
+Developer Akademie GmbH; the backend ([maikmuc80/kanmind-backend](https://github.com/maikmuc80/kanmind-backend))
+is my own work.
 
----
+Live demo: **https://kanmind.maik-radke.de** (guest login only, test data).
 
-## Voraussetzungen
+## Changes to the original frontend
 
-- Ein funktionierendes Django-Backend (`KanMind`), das **nicht** in diesem Projekt enthalten ist.
-- Visual Studio Code mit der **Live Server**-Erweiterung oder eine ähnliche Möglichkeit, die `index.html` auf oberster Ebene lokal im Browser zu starten.
+- `shared/js/config.js`: the API runs on the same domain (`/api/`).
+- Chart.js is served from `assets/vendor/` instead of a CDN (no third-party requests).
+- Footer with the attribution required by the license.
+- Imprint and privacy policy with real content for the public demo.
+- Deployment files: `Dockerfile`, `docker-compose.yml`, `deploy/nginx/`.
 
----
+## Run locally
 
-## Nutzung
+1. Start the backend (see its README) on `http://127.0.0.1:8000`.
+2. In `shared/js/config.js` set `API_BASE_URL` to `'http://127.0.0.1:8000/api/'`.
+3. Open `index.html` with the VS Code **Live Server** extension (port 5500).
 
-1. Stelle sicher, dass das Backend `KanMind` läuft.
-2. Öffne dieses Projekt in **Visual Studio Code**.
-3. Rechtsklicke auf die Datei `index.html` auf oberster Ebene und wähle **Open with Live Server**, um das Projekt zu starten.
+## Deployment
 
----
+`docker-compose.yml` builds two services:
 
-## Ziel des Projekts
+- **backend** straight from the backend repository (gunicorn, SQLite on the volume `kanmind-data`)
+- **web**: nginx serves this frontend and forwards `/api/`, `/admin/` and `/static/` to the backend
 
-Dieses Frontend wurde bewusst mit **Vanilla JavaScript** erstellt, um die folgenden Ziele zu erreichen:
+Required environment variables: `SECRET_KEY`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`.
+Registration is switched off online (`REGISTRATION_OPEN=False`); the guest user is created on start.
 
-- **Einfacher Einstieg**: Durch den Verzicht auf Frameworks wie React oder Angular bleibt der Code leicht verständlich und nachvollziehbar auch bei wenig Frontend-Erfahrung.
-- **Lernen durch Anpassung**: Schüler können den Code anpassen, um kleine Änderungen vorzunehmen und Frontend-Konzepte besser zu verstehen.
-- **Backend-Erweiterung**: Das Projekt lässt sich einfach an das bestehende Django-Backend `KanMind` anbinden.
+## License
 
----
-
-## Hinweis
-
-Dieses Projekt ist **ausschließlich für Schüler der Developer Akademie** gedacht und nicht zur freien Nutzung oder Weitergabe freigegeben.
-
----
+The frontend and its assets are licensed by Developer Akademie GmbH under the
+"Developer Akademie Learning License (Non-commercial)", see [LICENSE.md](LICENSE.md).
+Chart.js is MIT licensed, see `assets/vendor/chart.js-LICENSE.md`.

@@ -1,0 +1,5 @@
+.git/
+deploy/README*
+README.md
+LICENSE.md
+docker-compose.yml

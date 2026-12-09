@@ -149,3 +149,8 @@
 .menu_btn_wrapper{
     position: relative;
 }
+.attribution {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.7;
+}

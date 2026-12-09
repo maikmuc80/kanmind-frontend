@@ -3,7 +3,9 @@ const GUEST_LOGIN = {
     "password": "asdasdasd"
 }
 
-const API_BASE_URL = 'http://127.0.0.1:8000/api/';
+// Same domain as the frontend: nginx forwards /api/ to Django.
+// For a local backend use 'http://127.0.0.1:8000/api/'.
+const API_BASE_URL = '/api/';
 
 const LOGIN_URL = 'login/';
 
