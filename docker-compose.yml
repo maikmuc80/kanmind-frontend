@@ -10,7 +10,7 @@ services:
       - DEBUG=False
       - ALLOWED_HOSTS=${ALLOWED_HOSTS:?}
       - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS:?}
-      - REGISTRATION_OPEN=False
+      - REGISTRATION_OPEN=True
     volumes:
       - kanmind-data:/data
   web:

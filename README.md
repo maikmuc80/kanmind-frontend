@@ -6,7 +6,7 @@ Vanilla JavaScript frontend for **KanMind**, a Kanban board app. The frontend wa
 Developer Akademie GmbH; the backend ([maikmuc80/kanmind-backend](https://github.com/maikmuc80/kanmind-backend))
 is my own work.
 
-Live demo: **https://kanmind.maik-radke.de** (guest login only, test data).
+Live demo: **https://kanmind.maik-radke.de** (guest login or own test accounts with fictitious emails).
 
 ## Changes to the original frontend
 
@@ -30,7 +30,7 @@ Live demo: **https://kanmind.maik-radke.de** (guest login only, test data).
 - **web**: nginx serves this frontend and forwards `/api/`, `/admin/` and `/static/` to the backend
 
 Required environment variables: `SECRET_KEY`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`.
-Registration is switched off online (`REGISTRATION_OPEN=False`); the guest user is created on start.
+Registration is open (`REGISTRATION_OPEN=True`); the guest user is created on start.
 
 ## License
 
